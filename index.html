@@ -1,0 +1,149 @@
+<!-- Paste this inside your Blogger post using HTML view -->
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Arabic Keyboard Layout </title>
+  <link href="https://cdn.jsdelivr.net/npm/simple-keyboard/build/css/index.css" rel="stylesheet"/>
+  
+  
+  
+  <style>
+    @font-face {
+      font-family: 'QuranUthmani';
+      src: url('https://cdnjs.cloudflare.com/ajax/libs/quran-uthmanic-font/0.1.0/quran-uthmani.woff2') format('woff2'),
+           url('https://cdnjs.cloudflare.com/ajax/libs/quran-uthmanic-font/0.1.0/quran-uthmani.woff') format('woff');
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 10px;
+      text-align: center;
+    }
+
+    textarea {
+    
+  		font-family: 'Amiri', 'QuranUthmani', Arial, sans-serif;
+      width: 95%;
+      height: 180px;
+      font-size: 32px;
+      padding: 10px;
+      direction: rtl;
+      margin-bottom: 20px;
+    }
+
+    .simple-keyboard {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+      /* ✅ এই অংশ নতুন করে যোগ করো */
+  .simple-keyboard .hg-button {
+    font-size: 28px;
+    font-family: 'QuranUthmani', Arial, sans-serif;
+  }
+    /* ✅ নির্দিষ্ট বাটনের জন্য হালকা গ্রে ব্যাকগ্রাউন্ড */
+.hg-button[data-skbtn="{tab}"],
+.hg-button[data-skbtn="{lock}"],
+.hg-button[data-skbtn="{shift}"],
+.hg-button[data-skbtn=".com"],
+.hg-button[data-skbtn="@"],
+.hg-button[data-skbtn="{space}"] {
+  background-color: #d3d3d3; /* হালকা গ্রে */
+  color: #000; /* কালো লেখা */
+}
+    .hg-button[data-skbtn="َ"] span,
+.hg-button[data-skbtn="ِ"] span,
+.hg-button[data-skbtn="ُ"] span,
+.hg-button[data-skbtn="ْ"] span,
+.hg-button[data-skbtn="ّ"] span,
+.hg-button[data-skbtn="ٰ"] span,
+.hg-button[data-skbtn="ً"] span,
+.hg-button[data-skbtn="ٍ"] span,
+.hg-button[data-skbtn="ٌ"] span {
+  font-size: 40px; /* ✅ শুধু চিহ্ন বড় */
+  line-height: 1.2;
+}
+
+
+  </style>
+</head>
+<body>
+  <h3>আরবি টাইপিং অনুশীলন</h3>
+  <textarea id="keyboardInput" placeholder="اكتب هنا "></textarea>
+  <div class="simple-keyboard"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/simple-keyboard/build/index.js"></script>
+  <script>
+    const Keyboard = window.SimpleKeyboard.default;
+    const textarea = document.querySelector("#keyboardInput");
+    
+    const arabicMap = {
+  'a': 'ش', 'b': 'لا', 'c': 'ؤ', 'd': 'ي',
+  'e': 'ث', 'f': 'ب', 'g': 'ل', 'h': 'ا',
+  'i': 'ه', 'j': 'ت', 'k': 'ن', // ← আপডেট
+  'l': 'م', 'm': 'ة', 'n': 'ى', // ← আপডেট
+  'o': 'خ', 'p': 'ح', 'q': 'ض', 'r': 'ق',
+  's': 'س', 't': 'ف', 'u': 'ع', 'v': 'ر',
+  'w': 'ص', 'x': 'ء', 'y': 'غ', 'z': 'ئ',
+  '[': 'ج', ']': 'د', ';': 'ك', "'": 'ط',
+  ',': 'و', '.': 'ز', '/': 'ظ',
+  '`': 'ذ', '1': '١', '2': '٢', '3': '٣',
+  '4': '٤', '5': '٥', '6': '٦', '7': '٧',
+  '8': '٨', '9': '٩', '0': '٠', ' ': ' '
+};
+
+    
+
+
+    
+
+
+const myKeyboard = new Keyboard({
+  onChange: input => textarea.value = input,
+  layout: {
+    default: [
+    
+     "ﭐ ٰ ٗ ٖ ٌ ٍ ً ّ ْ ُ ِ َ",  // ✅ তাশকিল সিরিয়াল অনুযায়ী সাজানো
+      "ذ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ٠ - = {bksp}",
+      "{tab} ض ص ث ق ف غ ع ه خ ح ج د",
+      "{lock} ش س ي ب ل ا ت ن م ك ط {enter}",
+      "{shift} ئ ء ؤ ر لا ى ة و ز ظ {shift}",
+      ".com @ {space}"
+    ]
+  },
+  display: {
+    '{bksp}': '⌫',
+    '{enter}': 'إنتر',
+    '{shift}': 'Shift',
+    '{tab}': 'Tab',
+    '{lock}': 'Caps',
+    '{space}': 'Space @ Thanks by Abubokar'
+  }
+});
+
+
+    textarea.addEventListener("input", e => {
+      myKeyboard.setInput(e.target.value);
+    });
+
+    textarea.addEventListener("keypress", function(e) {
+      const char = e.key.toLowerCase();
+      if (arabicMap[char]) {
+        e.preventDefault();
+        insertAtCursor(textarea, arabicMap[char]);
+      }
+    });
+
+    function insertAtCursor(textarea, char) {
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      textarea.value = text.slice(0, start) + char + text.slice(end);
+      textarea.selectionStart = textarea.selectionEnd = start + char.length;
+      myKeyboard.setInput(textarea.value);
+    }
+  </script>
+</body>
+</html>
